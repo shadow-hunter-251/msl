@@ -1,0 +1,483 @@
+/* =========================================================
+   MSL - UNIFIED CARD DESIGN SYSTEM
+   Loaded LAST on every page so it restyles every card.
+   Look: soft rounded card, image on top, green eyebrow with
+   vertical bar, bold title, pill button, topographic lines.
+========================================================= */
+
+:root {
+    --card-bg: #FAF8F3;
+    --card-radius: 26px;
+    --card-ink: #0F3B2B;
+    --card-ink-soft: #174D38;
+    --card-text: #4B5561;
+    --card-blob: #D9E0C6;
+    --card-shadow: 0 1px 2px rgba(16, 58, 42, .05), 0 18px 40px -18px rgba(16, 58, 42, .28);
+    --card-shadow-hover: 0 2px 4px rgba(16, 58, 42, .06), 0 30px 55px -18px rgba(16, 58, 42, .38);
+
+}
+
+/* ---------- 1. CARD SHELL ---------- */
+.service-card,
+.capability-card,
+.project-card,
+.client-card,
+.equipment-card,
+.portfolio-card,
+.team-card,
+.about-purpose-card,
+.about-value-card,
+.highlight-item {
+    position: relative;
+    isolation: isolate;
+    background: var(--card-bg);
+    border: 0;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    transition: transform .4s cubic-bezier(.2, .7, .2, 1), box-shadow .4s ease, opacity 1.2s ease;
+}
+
+.service-card:hover,
+.capability-card:hover,
+.project-card:hover,
+.client-card:hover,
+.equipment-card:hover,
+.portfolio-card:hover,
+.team-card:hover,
+.about-purpose-card:hover,
+.about-value-card:hover,
+.highlight-item:hover {
+    transform: translateY(-8px);
+    border: 0;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow-hover);
+}
+
+
+/* ---------- 2. IMAGE AREA ---------- */
+.service-image,
+.project-image,
+.equipment-card-image,
+.portfolio-image {
+    border-radius: 0;
+    height: 230px;
+}
+
+.capability-card > img {
+    height: 230px;
+    border-radius: 0;
+}
+
+/* ---------- 3. TEXT BLOCK ---------- */
+.service-content,
+.capability-content,
+.project-content,
+.equipment-card-content,
+.portfolio-content {
+    position: relative;
+    padding: 26px 26px 30px;
+}
+
+/* eyebrow with vertical green bar */
+.capability-content > span,
+.equipment-category,
+.portfolio-label,
+.team-role,
+.client-category-label {
+    position: relative;
+    display: inline-block;
+    padding-left: 14px;
+    margin-bottom: 14px;
+    color: var(--card-ink);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    line-height: 1.3;
+}
+
+.capability-content > span::before,
+.equipment-category::before,
+.portfolio-label::before,
+.team-role::before,
+.client-category-label::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1px;
+    bottom: 1px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--card-ink);
+}
+
+/* titles */
+.service-content h3,
+.capability-content h3,
+.project-content h3,
+.equipment-card-content h3,
+.portfolio-content h3,
+.client-card h3,
+.client-card-content h3,
+.team-content h3,
+.about-purpose-card h2,
+.about-value-card h3 {
+    color: var(--card-ink);
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -.4px;
+    line-height: 1.2;
+}
+
+.service-content h3,
+.capability-content h3,
+.equipment-card-content h3,
+.portfolio-content h3 {
+    font-size: 24px;
+    margin: 0 0 14px;
+}
+
+.project-content h3 { font-size: 20px; margin-bottom: 6px; }
+
+/* descriptions */
+.service-content p,
+.capability-content p,
+.project-content p,
+.equipment-card-content p,
+.portfolio-content p,
+.about-purpose-card > p,
+.about-value-card p {
+    color: var(--card-text);
+    font-size: 16px;
+    line-height: 1.65;
+}
+
+.service-content p,
+.capability-content p {
+    min-height: 0;
+    margin-bottom: 26px;
+}
+
+/* ---------- 4. PILL BUTTONS ---------- */
+.service-content a,
+.capability-content a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 26px;
+    background: var(--card-ink);
+    color: #fff;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 10px 22px -10px rgba(15, 59, 43, .7);
+    transition: background .3s ease, transform .3s ease, gap .3s ease;
+}
+
+.service-content a:hover,
+.capability-content a:hover {
+    background: var(--primary-light);
+    color: #fff;
+    gap: 16px;
+    transform: translateY(-2px);
+}
+
+/* number badges become soft glass pills */
+.service-number,
+.equipment-number,
+.portfolio-number {
+    min-width: 0;
+    width: auto;
+    height: auto;
+    padding: 8px 14px;
+    background: rgba(250, 248, 243, .92);
+    color: var(--card-ink);
+    border: 0;
+    border-radius: 999px;
+    font-family: var(--font-heading);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    backdrop-filter: blur(6px);
+}
+
+.service-number { left: 18px; top: 18px; }
+.equipment-number,
+.portfolio-number { left: 18px; top: 18px; bottom: auto; }
+
+.project-image > span,
+.portfolio-image .portfolio-category {
+    background: var(--card-ink);
+    color: #fff;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+}
+
+.portfolio-image .portfolio-category { top: 18px; right: 18px; }
+
+/* project meta row */
+.portfolio-meta { border-top: 1px solid rgba(23, 77, 56, .12); }
+.portfolio-meta strong { color: var(--card-ink); }
+
+/* ---------- 5. CLIENT CARDS ---------- */
+.client-card { padding: 18px 18px 22px; }
+.clients-grid .client-card { padding: 28px 22px 26px; }
+.client-image {
+    border: 0;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px rgba(23, 77, 56, .08);
+}
+.client-card-content h3,
+.clients-grid .client-card h3 { font-size: 18px; }
+.client-card-content { padding-top: 6px; }
+
+/* ---------- 6. TEAM CARDS ---------- */
+.team-image { border-radius: 0; }
+.team-avatar { background: #F4E3B5; color: var(--card-ink); }
+.team-content { padding: 22px 17px 26px; }
+.team-content h3 { font-size: 19px; }
+.team-role { padding-left: 12px; font-size: 10px; letter-spacing: 1.8px; }
+
+/* ---------- 7. ABOUT CARDS ---------- */
+.about-purpose-card { padding: 46px 42px; border-top: 0; }
+.about-purpose-card h2 { font-size: 27px; }
+.purpose-icon {
+    border-radius: 18px;
+    background: var(--card-ink);
+    box-shadow: 0 12px 24px -10px rgba(15, 59, 43, .6);
+}
+.about-purpose-card .section-label { color: var(--card-ink); }
+.about-value-card { padding: 34px 32px; }
+.about-value-card:hover { background: var(--card-bg); }
+.about-value-card h3 { font-size: 21px; }
+.value-number {
+    display: inline-block;
+    padding: 6px 14px;
+    background: var(--card-ink);
+    color: #fff;
+    border-radius: 999px;
+    font-size: 14px;
+    letter-spacing: 1.5px;
+}
+
+/* ---------- 8. HIGHLIGHT STRIP ---------- */
+.highlight-item {
+    border-radius: 20px;
+    padding: 18px 22px;
+}
+.highlight-item::after { width: 55%; height: 80%; }
+.highlight-item h3 { color: var(--card-ink); }
+
+/* ---------- 9. WHOLE-CARD CLICK AREA (home project cards) ---------- */
+.card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+}
+.card-link:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* anchors on services page should not hide under sticky header */
+.service-detail-section[id] { scroll-margin-top: 90px; }
+
+/* ---------- 10. RESPONSIVE ---------- */
+@media (max-width: 1100px) {
+    .service-content h3,
+    .capability-content h3 { font-size: 22px; }
+}
+
+@media (max-width: 640px) {
+    :root { --card-radius: 22px; }
+    .service-image, .project-image,
+    .equipment-card-image, .portfolio-image,
+    .capability-card > img { height: 215px; }
+    .service-content, .capability-content,
+    .project-content, .equipment-card-content,
+    .portfolio-content { padding: 22px 22px 26px; }
+    .about-purpose-card { padding: 34px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .service-card, .capability-card, .project-card, .client-card,
+    .equipment-card, .portfolio-card, .team-card,
+    .about-purpose-card, .about-value-card, .highlight-item { transition: none; }
+}
+
+
+/* =========================================================
+   11. SOLID CARDS (no decoration) + 50 / 50 LAYOUT
+   Top half = photo, bottom half = description.
+   Cards in one row share the same height; buttons line up.
+========================================================= */
+
+/* no topo lines / blob on any card */
+.service-card::after, .capability-card::after, .project-card::after,
+.client-card::after, .equipment-card::after, .portfolio-card::after,
+.team-card::after, .about-purpose-card::after, .about-value-card::after,
+.highlight-item::after { display: none !important; content: none !important; }
+
+/* image + text cards: two equal rows */
+.service-card,
+.capability-card,
+.project-card,
+.equipment-card,
+.portfolio-card {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+    min-width: 0;
+}
+
+.service-image,
+.project-image,
+.equipment-card-image,
+.portfolio-image,
+.capability-card > img {
+    position: relative;
+    height: auto !important;
+    min-height: 190px;
+    overflow: hidden;
+}
+
+.service-image img,
+.project-image img,
+.equipment-card-image img,
+.portfolio-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.capability-card > img {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 50% !important;
+    min-height: 0;
+    object-fit: cover;
+    display: block;
+}
+.capability-card > .capability-content { grid-row: 2; }
+
+/* text half: column, button pinned to the bottom */
+.service-content,
+.capability-content,
+.project-content,
+.equipment-card-content,
+.portfolio-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--card-bg);
+}
+
+.service-content p,
+.capability-content p { margin-bottom: 20px; }
+
+.service-content a,
+.capability-content a { margin-top: auto; align-self: flex-start; }
+
+/* ---- home "What We Do" / "Capabilities" : 4 equal cards ----
+   text 0.7px smaller than before so the button never wraps */
+.services-grid, .capabilities-grid { align-items: stretch; }
+
+.services-grid .service-content,
+.capabilities-grid .capability-content { padding: 22px 20px 24px; }
+
+.services-grid .service-content h3,
+.capabilities-grid .capability-content h3 { font-size: 23.3px; margin-bottom: 10px; }
+
+.services-grid .service-content p,
+.capabilities-grid .capability-content p { font-size: 15.3px; line-height: 1.55; }
+
+.services-grid .service-content a,
+.capabilities-grid .capability-content a {
+    font-size: 14.3px;
+    padding: 14px 22px;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.capabilities-grid .capability-content > span { font-size: 10.8px; letter-spacing: 1.8px; }
+
+@media (max-width: 1280px) and (min-width: 1101px) {
+    .services-grid .service-content a,
+    .capabilities-grid .capability-content a { padding: 13px 18px; }
+    .services-grid .service-content,
+    .capabilities-grid .capability-content { padding: 20px 16px 22px; }
+}
+
+@media (max-width: 1100px) {
+    .service-card, .capability-card, .project-card,
+    .equipment-card, .portfolio-card { height: 100%; }
+}
+
+@media (max-width: 640px) {
+    .service-card, .capability-card, .project-card,
+    .equipment-card, .portfolio-card { grid-template-rows: 240px auto; }
+    .service-image, .project-image, .equipment-card-image,
+    .portfolio-image { min-height: 0; }
+    .capability-card > img { height: 240px !important; }
+}
+
+/* ---------- CONTACT MAP ---------- */
+.contact-map-frame {
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+    line-height: 0;
+}
+.contact-map-frame iframe { width: 100%; height: 460px; border: 0; display: block; }
+.contact-map-open { text-align: center; margin-top: 20px; }
+.contact-map-open a { color: var(--card-ink); font-weight: 700; }
+@media (max-width: 640px) { .contact-map-frame iframe { height: 340px; } }
+
+
+/* ---------- HOME TWEAKS ---------- */
+
+/* Capabilities: shorter card, fixed image, button row aligned across all 4 */
+.capabilities-grid .capability-card {
+    grid-template-rows: 215px 1fr;
+    height: 100%;
+}
+.capabilities-grid .capability-card > img {
+    position: static;
+    width: 100%;
+    height: 215px !important;
+    object-fit: cover;
+}
+.capabilities-grid .capability-content { padding: 20px 20px 22px; }
+.capabilities-grid .capability-content h3 { margin-bottom: 8px; }
+.capabilities-grid .capability-content p {
+    font-size: 14.6px;   /* 0.7px smaller */
+    margin-bottom: 18px;
+}
+.capabilities-grid .capability-content a { margin-top: auto; }
+
+/* Selected projects: 70% picture / 30% description */
+.projects-grid .project-card {
+    grid-template-rows: 7fr 3fr;
+    height: 400px;
+}
+.projects-grid .project-image { min-height: 0; }
+.projects-grid .project-content {
+    padding: 14px 20px 16px;
+    justify-content: center;
+}
+.projects-grid .project-content h3 { font-size: 19px; margin-bottom: 4px; line-height: 1.25; }
+.projects-grid .project-content p { font-size: 14px; }
+
+@media (max-width: 640px) {
+    .projects-grid .project-card { grid-template-rows: 240px auto; height: auto; }
+    .capabilities-grid .capability-card { grid-template-rows: 240px auto; }
+    .capabilities-grid .capability-card > img { height: 240px !important; }
+}

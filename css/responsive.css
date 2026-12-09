@@ -1,0 +1,218 @@
+/* =========================================
+   MSL GLOBAL RESPONSIVE LAYER
+   Loaded LAST on every page.
+   (Navbar rules live in style.css)
+========================================= */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* anchors (#land-survey, #marine ...) must not hide under the fixed navbar */
+    scroll-padding-top: 96px;
+}
+
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Long words / emails / numbers must never push the layout wider */
+h1, h2, h3, h4, p, li, a, span {
+    overflow-wrap: break-word;
+}
+
+/* Contact page links inherit the card look */
+.contact-info-item a {
+    color: inherit;
+    overflow-wrap: anywhere;
+    transition: color 0.3s ease;
+}
+
+.contact-info-item a:hover {
+    color: var(--accent);
+}
+
+/* Footer contact icons: same width so the text lines up */
+.fc-icon {
+    flex: 0 0 20px;
+    width: 20px;
+    margin-top: 3px;
+    text-align: center;
+    color: var(--accent);
+}
+
+/* WhatsApp sticky button: respect phone safe areas */
+.whatsapp-sticky-btn {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    right: calc(24px + env(safe-area-inset-right, 0px));
+}
+
+.footer-bottom-content {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Hero slider dots: bigger touch area, same look */
+.hero-dot {
+    position: relative;
+}
+
+.hero-dot::before {
+    content: "";
+    position: absolute;
+    inset: -14px -7px;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1100px) {
+
+    .footer-main {
+        gap: 40px 45px;
+    }
+
+    .footer-brand p {
+        max-width: none;
+    }
+}
+
+/* ---------- Phones & small tablets ---------- */
+@media (max-width: 768px) {
+
+    html {
+        scroll-padding-top: 84px;
+    }
+
+    .whatsapp-sticky-btn {
+        bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+        right: calc(16px + env(safe-area-inset-right, 0px));
+    }
+
+    /* readable minimum sizes for small labels */
+    .portfolio-category,
+    .portfolio-label,
+    .equipment-category,
+    .client-category-label,
+    .project-image > span,
+    .hero-tagline {
+        font-size: 12px;
+    }
+
+    .team-role {
+        font-size: 11px;
+        letter-spacing: 0.8px;
+    }
+
+    .portfolio-image .portfolio-category {
+        font-size: 11px;
+        padding: 8px 11px;
+    }
+
+    .client-filter-btn span {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    /* hero */
+    .hero-label {
+        font-size: 18px;
+        letter-spacing: 2px;
+        margin-bottom: 16px;
+    }
+
+    /* keep the tagline clear of the WhatsApp button */
+    .hero-tagline {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 2px;
+        padding: 10px 76px 10px 16px;
+        min-height: 62px;
+        font-size: 12px;
+        gap: 4px 10px;
+    }
+
+    .hero-dots {
+        bottom: 74px;
+    }
+
+    /* footer: compact link lists with comfortable tap targets */
+    .footer-brand + .footer-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 16px;
+        align-items: start;
+    }
+
+    .footer-brand + .footer-links h3 {
+        grid-column: 1 / -1;
+    }
+
+    .footer-links a {
+        display: inline-block;
+        padding: 6px 0;
+        margin-bottom: 2px;
+    }
+
+    .footer-links h3,
+    .footer-contact h3 {
+        margin-bottom: 16px;
+    }
+
+    .fc-text a {
+        display: inline-block;
+        padding: 3px 0;
+    }
+
+    .fc-social {
+        gap: 18px;
+    }
+
+    .fc-social a {
+        min-width: 40px;
+        min-height: 40px;
+    }
+
+    .footer-bottom-content {
+        gap: 4px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .hero-label {
+        font-size: 16px;
+        letter-spacing: 1.5px;
+    }
+
+    .btn {
+        padding: 13px 18px;
+    }
+
+    .page-hero h1 {
+        font-size: clamp(30px, 9.5vw, 38px);
+    }
+}
+
+/* Short landscape phones: don't force a huge hero */
+@media (max-height: 520px) and (orientation: landscape) {
+
+    .hero {
+        min-height: 560px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-slide {
+        transition: none;
+    }
+}
